@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aditya Kumar — AI Engineer at Krishify</title>
+  <meta name="description" content="Aditya Kumar portfolio — AI Engineer at Krishify building agri AI systems across satellite intelligence, client-wise RAG, LLM evaluation, BigQuery pipelines, disease advisory, risk alerts and decision dashboards." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Aditya Kumar — AI Engineer at Krishify" />
+  <meta property="og:description" content="AI Engineer building satellite ML, client-wise Agentic RAG, LLM evaluation, disease advisory, BigQuery pipelines, risk alerts and agri decision dashboards." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23fff'/%3E%3Cpath d='M15 44 29 15h7l14 29h-8l-2.7-6.1H25.8L23.1 44H15Zm13-12h9l-4.5-10.4L28 32Z' fill='%231a73e8'/%3E%3Ccircle cx='49' cy='16' r='5' fill='%23ea4335'/%3E%3Ccircle cx='15' cy='16' r='5' fill='%23fbbc04'/%3E%3Ccircle cx='49' cy='49' r='5' fill='%2334a853'/%3E%3C/svg%3E" />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --paper:#ffffff;
+      --soft:#f8fafc;
+      --soft2:#f1f5f9;
+      --ink:#0f172a;
+      --text:#202124;
+      --muted:#5f6368;
+      --line:#e8eaed;
+      --blue:#1a73e8;
+      --red:#ea4335;
+      --yellow:#fbbc04;
+      --green:#34a853;
+      --purple:#7c3aed;
+      --cyan:#0891b2;
+      --radius:28px;
+      --shadow:0 18px 46px rgba(60,64,67,.12);
+      --shadow-soft:0 8px 24px rgba(60,64,67,.09);
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      line-height:1.55;
+      background:
+        radial-gradient(circle at 5% 4%, rgba(251,188,4,.12), transparent 340px),
+        radial-gradient(circle at 96% 4%, rgba(52,168,83,.10), transparent 420px),
+        radial-gradient(circle at 50% 0%, rgba(26,115,232,.07), transparent 520px),
+        linear-gradient(180deg,#ffffff 0%,#fbfdff 45%,#ffffff 100%);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+    .skip{position:absolute;left:-999px;top:14px;background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:12px;z-index:100}
+    .skip:focus{left:14px}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(255,255,255,.96);
+      border-bottom:1px solid rgba(232,234,237,.9);
+    }
+
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:-.04em}
+    .brand-mark{width:44px;height:44px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(60,64,67,.10);position:relative;overflow:hidden}
+    .brand-mark:before{content:"";position:absolute;inset:0;background:conic-gradient(from 90deg,var(--blue),var(--red),var(--yellow),var(--green),var(--blue));opacity:.16}
+    .brand-mark span{position:relative;color:var(--blue);font-weight:1000;font-size:18px}
+    .nav-links{display:flex;gap:4px;color:var(--muted);font-weight:760;font-size:14px;align-items:center}
+    .nav-links a{padding:10px 12px;border-radius:999px;transition:.16s ease}
+    .nav-links a:hover{background:var(--soft2);color:var(--text)}
+    .nav-actions{display:flex;gap:10px;align-items:center}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px 17px;font-weight:850;box-shadow:0 1px 2px rgba(60,64,67,.07);transition:.16s ease;white-space:nowrap;cursor:pointer;font-family:inherit;color:var(--text)}
+    .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-soft)}
+    .btn.primary{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 14px 30px rgba(26,115,232,.20)}
+    .btn.dark{background:#111827;border-color:#111827;color:white}
+    .btn.soft{background:#f8fbff}
+
+    .hero{position:relative;padding:76px 0 48px}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:36px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.88);padding:8px 13px;border-radius:999px;color:var(--muted);font-weight:850;font-size:13px;box-shadow:0 1px 2px rgba(60,64,67,.08)}
+    .google-dots{width:9px;height:9px;border-radius:99px;background:var(--blue);box-shadow:16px 0 0 var(--red),32px 0 0 var(--yellow),48px 0 0 var(--green);margin-right:48px}
+    h1{font-size:clamp(44px,5.8vw,78px);line-height:1.07;letter-spacing:-.067em;margin:22px 0 24px;color:#0f172a;max-width:11.4ch;text-wrap:balance}
+    .hero-gradient{background:linear-gradient(92deg,var(--blue),var(--green),var(--yellow),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:780px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+    .trust-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;font-weight:760}
+    .trust-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 11px;background:#fff}
+    .trust-chip i{width:8px;height:8px;border-radius:99px;background:var(--green);display:inline-block}
+
+    .console{border:1px solid var(--line);background:rgba(255,255,255,.92);border-radius:34px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+    .console:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,rgba(26,115,232,.14),transparent 32%),radial-gradient(circle at 95% 20%,rgba(251,188,4,.16),transparent 28%),radial-gradient(circle at 80% 100%,rgba(52,168,83,.14),transparent 28%);pointer-events:none}
+    .console-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:rgba(248,250,252,.8)}
+    .window-dots{display:flex;gap:7px}
+    .window-dots span{width:11px;height:11px;border-radius:50%;display:block}
+    .window-dots span:nth-child(1){background:var(--red)}
+    .window-dots span:nth-child(2){background:var(--yellow)}
+    .window-dots span:nth-child(3){background:var(--green)}
+    .console-top b{font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .console-body{position:relative;padding:20px}
+    .orbit-card{min-height:218px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,#ffffff,#f8fbff);position:relative;overflow:hidden;display:grid;place-items:center;margin-bottom:14px}
+    .orbit-card:before{content:"";position:absolute;inset:16px;border-radius:22px;background-image:linear-gradient(rgba(32,33,36,.04) 1px, transparent 1px),linear-gradient(90deg,rgba(32,33,36,.04) 1px, transparent 1px);background-size:24px 24px;mask-image:radial-gradient(circle at center,rgba(0,0,0,.65),transparent 72%);pointer-events:none}
+    .orbit-card svg{position:relative;width:100%;max-width:430px;height:auto}
+    .pulse-dot{animation:pulse 2.4s ease-in-out infinite;transform-origin:center}
+    .orbit-ring{animation:orbitGlow 3.8s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.12)}}
+    @keyframes orbitGlow{0%,100%{stroke-dashoffset:0;opacity:.62}50%{stroke-dashoffset:18;opacity:.95}}
+    .ai-board{border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,#fff,#f8fbff);padding:18px;margin-bottom:14px}
+    .ai-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .ai-title strong{font-size:15px;color:#0f172a}
+    .status{font-size:11px;border-radius:999px;padding:6px 9px;font-weight:950;background:#eaf7ee;color:#137333;border:1px solid #ceead6}
+    .router{display:grid;gap:10px}
+    .route{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:18px;padding:12px;box-shadow:0 1px 2px rgba(60,64,67,.05)}
+    .route-icon{width:42px;height:42px;border-radius:15px;background:#f8fbff;border:1px solid var(--line);display:grid;place-items:center;font-size:20px}
+    .route strong{display:block;font-size:14px;color:#0f172a}
+    .route span{display:block;font-size:12px;color:var(--muted)}
+    .badge{font-size:11px;border-radius:999px;padding:6px 9px;font-weight:900;background:#e8f0fe;color:var(--blue)}
+    .pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+    .pipe-step{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px;text-align:center;min-height:76px;display:grid;place-items:center;gap:4px}
+    .pipe-step strong{font-size:12px;color:#111827}
+    .pipe-step span{font-size:11px;color:var(--muted);font-weight:750}
+
+    .section{padding:58px 0}
+    .strip{height:5px;border-radius:999px;background:linear-gradient(90deg,var(--blue) 0 25%,var(--red) 25% 50%,var(--yellow) 50% 75%,var(--green) 75% 100%);max-width:760px;margin:34px auto 0;opacity:.9}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:24px}
+    .section-head h2{font-size:clamp(30px,4.2vw,50px);line-height:1.05;letter-spacing:-.062em;margin:0;color:#0f172a}
+    .section-head p{max-width:640px;color:var(--muted);margin:0;font-size:16px}
+
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .stat-card{border:1px solid var(--line);background:#fff;border-radius:28px;padding:22px;min-height:142px;box-shadow:0 1px 2px rgba(60,64,67,.06);position:relative;overflow:hidden;transition:.16s ease}
+    .stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+    .stat-card:after{content:"";position:absolute;right:-28px;top:-28px;width:96px;height:96px;border-radius:999px;background:var(--c);opacity:.12}
+    .stat-card b{display:block;font-size:34px;letter-spacing:-.06em;line-height:1;color:#0f172a;margin-bottom:10px}
+    .stat-card span{display:block;color:var(--muted);font-weight:850;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+    .stat-card p{margin:9px 0 0;color:var(--muted);font-size:13px}
+
+    .cool-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+    .feature-card{border:1px solid var(--line);background:#fff;border-radius:32px;padding:26px;box-shadow:0 1px 2px rgba(60,64,67,.06);position:relative;overflow:hidden}
+    .feature-card h3{font-size:28px;line-height:1.1;letter-spacing:-.045em;margin:0 0 10px;color:#0f172a}
+    .feature-card p{color:var(--muted);margin:0 0 18px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{border:1px solid var(--line);border-radius:999px;background:#fff;padding:8px 11px;font-size:12px;font-weight:850;color:#3c4043}
+    .chip.hot{background:#e8f0fe;color:var(--blue);border-color:#d2e3fc}
+    .chip.green{background:#eaf7ee;color:#137333;border-color:#ceead6}
+    .chip.yellow{background:#fef7e0;color:#9b6f00;border-color:#fde293}
+    .chip.red{background:#fce8e6;color:#a50e0e;border-color:#f4c7c3}
+    .chip.purple{background:#f3e8ff;color:#6d28d9;border-color:#e9d5ff}
+    .mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .mini-card{border:1px solid var(--line);background:#fff;border-radius:26px;padding:20px;box-shadow:0 1px 2px rgba(60,64,67,.06);transition:.16s ease}
+    .mini-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+    .mini-icon{width:46px;height:46px;border:1px solid var(--line);border-radius:17px;background:#f8fbff;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+    .mini-card h3{margin:0 0 8px;font-size:20px;letter-spacing:-.035em;color:#0f172a}
+    .mini-card p{margin:0;color:var(--muted);font-size:14px}
+
+    .rag-panel{border:1px solid var(--line);background:linear-gradient(180deg,#111827,#0f172a);color:#fff;border-radius:36px;padding:30px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+    .rag-panel:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 0%,rgba(26,115,232,.54),transparent 28%),radial-gradient(circle at 88% 10%,rgba(124,58,237,.38),transparent 28%),radial-gradient(circle at 80% 100%,rgba(52,168,83,.28),transparent 32%);pointer-events:none}
+    .rag-panel > *{position:relative}
+    .rag-panel h3{font-size:clamp(28px,4vw,46px);line-height:1.04;letter-spacing:-.06em;margin:0 0 12px}
+    .rag-panel p{color:rgba(255,255,255,.78);font-size:17px;max-width:900px;margin:0 0 22px}
+    .rag-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+    .rag-card{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);border-radius:22px;padding:16px;min-height:150px}
+    .rag-card b{display:block;margin:0 0 8px;font-size:15px}
+    .rag-card span{display:block;color:rgba(255,255,255,.72);font-size:13px}
+
+    .workbench{border:1px solid var(--line);border-radius:36px;background:linear-gradient(180deg,#fff,#f8fbff);padding:20px;box-shadow:var(--shadow-soft)}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+    .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:900;color:var(--muted);cursor:pointer;font-family:inherit;transition:.16s ease}
+    .tab.active{background:#e8f0fe;color:var(--blue);border-color:#d2e3fc}
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .project{border:1px solid var(--line);background:#fff;border-radius:26px;padding:18px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;transition:.16s ease;position:relative;overflow:hidden}
+    .project:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+    .project:before{content:"";position:absolute;right:-42px;top:-42px;width:120px;height:120px;border-radius:999px;background:var(--accent);opacity:.10}
+    .project small{position:relative;color:var(--blue);font-weight:950;letter-spacing:.09em;text-transform:uppercase}
+    .project h3{position:relative;margin:10px 0 8px;line-height:1.14;font-size:20px;letter-spacing:-.035em;color:#0f172a}
+    .project p{position:relative;margin:0;color:var(--muted);font-size:14px}
+    .project .chips{position:relative;margin-top:16px}
+    .hide{display:none!important}
+
+    .timeline{display:grid;gap:14px}
+    .time-card{border:1px solid var(--line);border-radius:28px;background:#fff;padding:22px;display:grid;grid-template-columns:180px 1fr;gap:22px;box-shadow:0 1px 2px rgba(60,64,67,.06);transition:.16s ease}
+    .time-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+    .time{font-weight:1000;color:var(--blue);letter-spacing:-.02em}
+    .time-card h3{margin:0 0 7px;font-size:22px;letter-spacing:-.035em;color:#0f172a}
+    .time-card p{margin:0;color:var(--muted)}
+
+    .stack-board{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .skill-list{display:grid;gap:12px}
+    .skill{border:1px solid var(--line);background:#fff;border-radius:22px;padding:16px}
+    .skill-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;font-weight:900;color:#0f172a}
+    .bar{height:9px;background:var(--soft2);border-radius:999px;overflow:hidden}
+    .bar span{display:block;height:100%;width:var(--w);border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--green))}
+    .tool-cloud{border:1px solid var(--line);background:#fff;border-radius:28px;padding:22px}
+    .tool-cloud h3{margin:0 0 14px;font-size:22px;letter-spacing:-.035em;color:#0f172a}
+    .tool-cloud .chips .chip{font-size:13px;padding:9px 12px}
+
+    .profiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+    .profile-card{border:1px solid var(--line);background:#fff;border-radius:30px;padding:22px;box-shadow:0 1px 2px rgba(60,64,67,.06);transition:.16s ease}
+    .profile-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+    .profile-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
+    .profile-logo{width:54px;height:54px;border:1px solid var(--line);border-radius:18px;display:grid;place-items:center;background:#f8fbff;font-weight:1000;color:var(--blue)}
+    .profile-card h3{margin:0 0 4px;font-size:22px;letter-spacing:-.035em;color:#0f172a}
+    .profile-card p{margin:0;color:var(--muted);font-size:14px}
+    .profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px}
+    .profile-stat{border:1px solid var(--line);border-radius:18px;padding:12px;background:#fff}
+    .profile-stat b{display:block;font-size:20px;letter-spacing:-.04em;color:#0f172a}
+    .profile-stat span{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+
+    .contact{border-radius:38px;background:#0f172a;color:white;padding:36px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .contact:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10% 10%,rgba(26,115,232,.60),transparent 28%),radial-gradient(circle at 90% 20%,rgba(251,188,4,.30),transparent 25%),radial-gradient(circle at 78% 95%,rgba(52,168,83,.30),transparent 30%)}
+    .contact>*{position:relative}
+    .contact h2{font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:-.065em;margin:0 0 12px}
+    .contact p{max-width:780px;color:rgba(255,255,255,.76);font-size:18px;margin:0 0 24px}
+    .contact-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .contact .btn{border-color:rgba(255,255,255,.18);box-shadow:none}
+    .contact .btn.primary{background:#fff;color:#0f172a;border-color:#fff}
+    .contact .btn.dark{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.20)}
+    .foot{padding:28px 0 34px}
+    .foot-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+    .foot a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;color:var(--muted);font-weight:850;font-size:13px}
+    .foot a:hover{color:var(--blue);background:#f8fbff}
+
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .48s ease, transform .48s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    @supports (content-visibility:auto){
+      .section,.stat-card,.feature-card,.mini-card,.workbench,.project,.time-card,.profile-card,.contact,.rag-panel{content-visibility:auto;contain-intrinsic-size:420px}
+    }
+
+    @media (prefers-reduced-motion: reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    @media(max-width:1020px){.hero-grid,.cool-grid,.stack-board,.profiles-grid{grid-template-columns:1fr}.project-grid{grid-template-columns:repeat(2,1fr)}.stats-grid{grid-template-columns:repeat(2,1fr)}.rag-grid{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}.console{max-width:660px;margin:0 auto}.pipeline{grid-template-columns:repeat(5,1fr)}}
+    @media(max-width:700px){html{scroll-behavior:auto}.wrap{padding:0 16px}.nav{height:68px}.nav-actions .btn.soft{display:none}.hero{padding:48px 0 34px}h1{letter-spacing:-.055em;line-height:1.03;max-width:100%}.pipeline,.project-grid,.stats-grid,.mini-grid,.profile-stats,.rag-grid{grid-template-columns:1fr}.route{grid-template-columns:40px 1fr}.route .badge{display:none}.time-card{grid-template-columns:1fr;gap:6px}.section-head{display:block}.section-head p{margin-top:10px}.contact,.rag-panel{padding:26px;border-radius:30px}.console-body{padding:14px}.orbit-card{min-height:190px}.profile-head{display:block}.profile-logo{margin-bottom:12px}.btn:hover,.stat-card:hover,.mini-card:hover,.project:hover,.time-card:hover,.profile-card:hover{transform:none}}
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Aditya Kumar",
+    "jobTitle":"AI Engineer",
+    "worksFor":{"@type":"Organization","name":"Krishify"},
+    "email":"mailto:adityasns77@gmail.com",
+    "sameAs":[
+      "https://www.linkedin.com/in/adiprofile/",
+      "https://github.com/venom-xd",
+      "https://leetcode.com/venom-xd/",
+      "https://www.codechef.com/users/itachi_chan"
+    ],
+    "knowsAbout":[
+      "Agentic RAG",
+      "Vector Databases",
+      "LLM Evaluation",
+      "Prompt Engineering",
+      "AI Agents",
+      "Agri AI",
+      "Disease Detection",
+      "Web Search Grounding",
+      "BigQuery",
+      "Python",
+      "Google Earth Engine",
+      "Satellite Analytics",
+      "Remote Sensing",
+      "Crop Monitoring",
+      "EUDR Compliance"
+    ]
+  }
+  </script>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Aditya Kumar home">
+        <span class="brand-mark"><span>A</span></span>
+        <span>Aditya Kumar</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#rag">RAG</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#profiles">Profiles</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn soft" href="https://github.com/venom-xd" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn primary" href="mailto:adityasns77@gmail.com">Email Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="google-dots"></span>AI Engineer @ Krishify · Agri AI · Satellite + RAG</div>
+          <h1>I build <span class="hero-gradient">AI systems</span> for agriculture.</h1>
+          <p class="lead">
+            AI Engineer at Krishify building agri AI systems across satellite intelligence,
+            client-wise Agentic RAG, LLM evaluation, disease advisory, BigQuery pipelines,
+            risk alerts and decision dashboards.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">Explore My Work</a>
+            <a class="btn" href="https://www.linkedin.com/in/adiprofile/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="btn" href="https://leetcode.com/venom-xd/" target="_blank" rel="noreferrer">LeetCode</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-chip"><i></i>AI Engineer at Krishify</span>
+            <span class="trust-chip"><i></i>Satellite ML + Agentic RAG</span>
+            <span class="trust-chip"><i></i>BigQuery + LLM Eval + Dashboards</span>
+          </div>
+        </div>
+
+        <aside class="console reveal" aria-label="Agri AI workbench preview">
+          <div class="console-top">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <b>Agri AI Workbench</b>
+          </div>
+          <div class="console-body">
+            <div class="orbit-card" aria-hidden="true">
+              <svg viewBox="0 0 520 270" role="img" aria-label="Agri AI workbench illustration">
+                <defs>
+                  <linearGradient id="ragOrbit" x1="0" x2="1">
+                    <stop offset="0" stop-color="#1a73e8"/>
+                    <stop offset=".48" stop-color="#7c3aed"/>
+                    <stop offset="1" stop-color="#34a853"/>
+                  </linearGradient>
+                  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#3c4043" flood-opacity=".13"/>
+                  </filter>
+                </defs>
+
+                <rect x="28" y="196" width="464" height="38" rx="19" fill="#eaf7ee"/>
+                <path d="M52 216 C110 176, 164 226, 222 199 S328 177, 392 210 S458 199, 488 215" fill="none" stroke="#34a853" stroke-width="6" stroke-linecap="round" opacity=".72"/>
+
+                <ellipse class="orbit-ring" cx="260" cy="132" rx="178" ry="72" fill="none" stroke="url(#ragOrbit)" stroke-width="2.5" stroke-dasharray="9 10" opacity=".7"/>
+                <ellipse class="orbit-ring" cx="260" cy="132" rx="118" ry="48" fill="none" stroke="#d2e3fc" stroke-width="2" stroke-dasharray="6 8" opacity=".8" style="animation-delay:.7s"/>
+
+                <g filter="url(#softShadow)">
+                  <rect x="208" y="88" width="104" height="68" rx="20" fill="#fff" stroke="#e8eaed"/>
+                  <circle cx="260" cy="122" r="18" fill="#e8f0fe"/>
+                  <text x="260" y="127" text-anchor="middle" font-size="13" fill="#1a73e8" font-weight="900">AI</text>
+
+                  <rect x="72" y="100" width="94" height="42" rx="16" fill="#fff" stroke="#e8eaed"/>
+                  <text x="119" y="126" text-anchor="middle" font-size="12" fill="#1a73e8" font-weight="900">Satellite</text>
+
+                  <rect x="354" y="100" width="94" height="42" rx="16" fill="#fff" stroke="#e8eaed"/>
+                  <text x="401" y="126" text-anchor="middle" font-size="12" fill="#34a853" font-weight="900">BigQuery</text>
+
+                  <rect x="116" y="186" width="94" height="32" rx="16" fill="#fff" stroke="#e8eaed"/>
+                  <text x="163" y="206" text-anchor="middle" font-size="12" fill="#7c3aed" font-weight="900">LLM/RAG</text>
+
+                  <rect x="310" y="186" width="94" height="32" rx="16" fill="#fff" stroke="#e8eaed"/>
+                  <text x="357" y="206" text-anchor="middle" font-size="12" fill="#ea4335" font-weight="900">Alerts</text>
+                </g>
+
+                <path d="M166 121h42M312 121h42M225 155 180 186M295 155 338 186" stroke="#5f6368" stroke-width="2.5" stroke-dasharray="6 7" opacity=".55"/>
+                <circle class="pulse-dot" cx="130" cy="86" r="8" fill="#ea4335"/>
+                <circle class="pulse-dot" cx="410" cy="84" r="8" fill="#1a73e8" style="animation-delay:.45s"/>
+                <circle class="pulse-dot" cx="275" cy="220" r="8" fill="#34a853" style="animation-delay:.9s"/>
+                <circle class="pulse-dot" cx="190" cy="164" r="7" fill="#7c3aed" style="animation-delay:1.2s"/>
+              </svg>
+            </div>
+
+            <div class="ai-board">
+              <div class="ai-title">
+                <strong>End-to-end agri AI systems</strong>
+                <span class="status">Work</span>
+              </div>
+              <div class="router">
+                <div class="route">
+                  <div class="route-icon">🛰️</div>
+                  <div><strong>Satellite crop intelligence</strong><span>Sentinel-1/2, weather, crop stage, health and harvest signals</span></div>
+                  <span class="badge">ML</span>
+                </div>
+                <div class="route">
+                  <div class="route-icon">🧠</div>
+                  <div><strong>Agentic RAG & advisory</strong><span>Client documents, vector storage, disease context and web search</span></div>
+                  <span class="badge">RAG</span>
+                </div>
+                <div class="route">
+                  <div class="route-icon">📊</div>
+                  <div><strong>Data products & dashboards</strong><span>BigQuery marts, APIs, Plot 360, reports and decision alerts</span></div>
+                  <span class="badge">Data</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pipeline">
+              <div class="pipe-step"><strong>Field</strong><span>data</span></div>
+              <div class="pipe-step"><strong>Satellite</strong><span>signals</span></div>
+              <div class="pipe-step"><strong>BigQuery</strong><span>marts</span></div>
+              <div class="pipe-step"><strong>AI/RAG</strong><span>reasoning</span></div>
+              <div class="pipe-step"><strong>Alerts</strong><span>actions</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="strip"></div>
+    </section>
+
+    <section class="section" aria-label="Profile highlights">
+      <div class="wrap stats-grid">
+        <div class="stat-card reveal" style="--c:var(--blue)">
+          <b>RAG</b>
+          <span>Client-wise knowledge</span>
+          <p>Isolated vector storage for client documents and grounded answers.</p>
+        </div>
+        <div class="stat-card reveal" style="--c:var(--purple)">
+          <b>LLM</b>
+          <span>Evaluation frameworks</span>
+          <p>Accuracy, latency and cost benchmarking for agri AI models.</p>
+        </div>
+        <div class="stat-card reveal" style="--c:var(--green)">
+          <b>Agri</b>
+          <span>Disease intelligence</span>
+          <p>Crop symptoms, stage context, advisory routing and field support.</p>
+        </div>
+        <div class="stat-card reveal" style="--c:var(--yellow)">
+          <b>Sat</b>
+          <span>Satellite ML</span>
+          <p>Sentinel, Dynamic World, NDVI/NDWI/NDMI and plot intelligence.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>What I build</h2>
+          <p>AI and data systems for agri businesses: from farmer questions and client documents to grounded answers, dashboards, crop risk alerts and satellite-backed intelligence.</p>
+        </div>
+        <div class="cool-grid">
+          <div class="feature-card reveal">
+            <h3>AI systems that know when to retrieve, search, reason or say “not enough evidence”.</h3>
+            <p>
+              My work connects LLMs with client-wise knowledge bases, vector retrieval, intent classification,
+              disease advisory logic, web search grounding, BigQuery marts, satellite signals and dashboard-ready APIs.
+            </p>
+            <div class="chips">
+              <span class="chip hot">Agentic RAG</span>
+              <span class="chip purple">Vector DB</span>
+              <span class="chip green">Agri AI</span>
+              <span class="chip yellow">LLM Evaluation</span>
+              <span class="chip red">Disease Advisory</span>
+              <span class="chip">Web Search</span>
+              <span class="chip">BigQuery</span>
+              <span class="chip">Python</span>
+              <span class="chip">GEE</span>
+            </div>
+          </div>
+          <div class="mini-grid reveal">
+            <div class="mini-card"><div class="mini-icon">🤖</div><h3>Agri Copilots</h3><p>Farmer and field-team assistants for crop questions, SOP lookup and advisory workflows.</p></div>
+            <div class="mini-card"><div class="mini-icon">📚</div><h3>Client-wise RAG</h3><p>Separate vector stores per client to retrieve internal documents safely and accurately.</p></div>
+            <div class="mini-card"><div class="mini-icon">🌿</div><h3>Disease Intelligence</h3><p>Crop, symptom, location, crop-stage and treatment context for practical disease support.</p></div>
+            <div class="mini-card"><div class="mini-icon">🛰️</div><h3>Satellite ML</h3><p>Crop health, harvest, EUDR, NDVI trends and plot-level risk intelligence.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rag" class="section">
+      <div class="wrap">
+        <div class="rag-panel reveal">
+          <h3>Client-wise Agentic RAG & Agri Disease Intelligence</h3>
+          <p>
+            Built an intent-aware RAG system where each client’s documents, crop SOPs, package of practices,
+            FAQs and advisories are stored in isolated vector storage. The AI checks user intent and routes the
+            question to the right tool: client documents, disease intelligence, live web search, model knowledge,
+            or a safe fallback when evidence is missing.
+          </p>
+          <div class="chips">
+            <span class="chip hot">Client-wise vector storage</span>
+            <span class="chip purple">Intent router</span>
+            <span class="chip green">Disease detection</span>
+            <span class="chip yellow">Web search grounding</span>
+            <span class="chip red">Safe fallback</span>
+            <span class="chip">Document QA</span>
+            <span class="chip">Source-aware answers</span>
+          </div>
+          <div class="rag-grid">
+            <div class="rag-card"><b>1. Intent Detection</b><span>Classifies whether the user needs document lookup, disease advisory, live info, model reasoning or escalation.</span></div>
+            <div class="rag-card"><b>2. Client Isolation</b><span>Keeps every client’s knowledge base separate so retrieval stays scoped and safe.</span></div>
+            <div class="rag-card"><b>3. Vector Retrieval</b><span>Searches SOPs, POPs, PDFs, FAQs and advisories before generating the final answer.</span></div>
+            <div class="rag-card"><b>4. Web Grounding</b><span>Uses search for latest weather, outbreak, market, compliance or advisory information.</span></div>
+            <div class="rag-card"><b>5. Guardrails</b><span>Falls back when sources are missing, confidence is low or the query needs human review.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Project workbench</h2>
+          <p>Filter my work across AI systems, RAG, LLM evaluation, satellite models, risk alerts, data engineering and dashboards.</p>
+        </div>
+        <div class="workbench reveal">
+          <div class="tabs" role="tablist" aria-label="Project filters">
+            <button class="tab active" data-filter="all" type="button">All</button>
+            <button class="tab" data-filter="ai" type="button">AI</button>
+            <button class="tab" data-filter="rag" type="button">RAG</button>
+            <button class="tab" data-filter="model" type="button">Models</button>
+            <button class="tab" data-filter="risk" type="button">Risk Alerts</button>
+            <button class="tab" data-filter="data" type="button">Data Engineering</button>
+            <button class="tab" data-filter="dashboard" type="button">Dashboards</button>
+          </div>
+
+          <div class="project-grid">
+            <article class="project" data-cat="ai rag model data" style="--accent:var(--purple)">
+              <div>
+                <small>Agentic RAG</small>
+                <h3>Client-wise RAG & Agri Disease Intelligence</h3>
+                <p>Built a client-wise RAG system with isolated vector storage for documents, SOPs, crop advisories and FAQs. The system detects user intent and routes queries to document retrieval, disease intelligence, web search, model knowledge or fallback flows.</p>
+              </div>
+              <div class="chips"><span class="chip">RAG</span><span class="chip">Vector DB</span><span class="chip">Intent Router</span><span class="chip">Disease Detection</span><span class="chip">Web Search</span></div>
+            </article>
+
+            <article class="project" data-cat="ai model" style="--accent:var(--blue)">
+              <div>
+                <small>LLM Evaluation</small>
+                <h3>AgriBot Model Benchmarking</h3>
+                <p>Built an evaluation framework to compare agri AI models across accuracy, latency and cost using multilingual agri question sets, model outputs, scoring rubrics and client-ready reports.</p>
+              </div>
+              <div class="chips"><span class="chip">Gemini</span><span class="chip">GPT</span><span class="chip">Claude</span><span class="chip">Llama</span><span class="chip">Cost</span></div>
+            </article>
+
+            <article class="project" data-cat="ai rag" style="--accent:var(--green)">
+              <div>
+                <small>Agri Copilot</small>
+                <h3>Bhoomi / Agri Assistant</h3>
+                <p>Worked on agri-specific AI assistant flows for farmer questions, crop advisory, client SOP lookup, field-team support and web-grounded responses.</p>
+              </div>
+              <div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">RAG</span><span class="chip">Advisory</span><span class="chip">Hindi/English</span></div>
+            </article>
+
+            <article class="project" data-cat="model" style="--accent:var(--blue)">
+              <div>
+                <small>Satellite model</small>
+                <h3>Season Start Prediction</h3>
+                <p>Predicted sowing and season-start windows using Sentinel-2 vegetation indices, Sentinel-1 VV/VH, weather and crop plot data.</p>
+              </div>
+              <div class="chips"><span class="chip">S1/S2</span><span class="chip">NDVI slope</span><span class="chip">BigQuery</span></div>
+            </article>
+
+            <article class="project" data-cat="model" style="--accent:var(--green)">
+              <div>
+                <small>Crop operations</small>
+                <h3>Irrigation Detection</h3>
+                <p>Detected irrigation events and evaluated them against protocol windows using satellite moisture signals, rainfall and crop-stage logic.</p>
+              </div>
+              <div class="chips"><span class="chip">Rainfall</span><span class="chip">Protocol Match</span><span class="chip">S1</span></div>
+            </article>
+
+            <article class="project" data-cat="model risk" style="--accent:var(--red)">
+              <div>
+                <small>Harvest intelligence</small>
+                <h3>Harvest Detection & Loss Prediction</h3>
+                <p>Detected harvest stage from NDVI drop, DAS logic and maturity signals, then combined weather risk and harvest windows to flag possible loss.</p>
+              </div>
+              <div class="chips"><span class="chip">NDVI Drop</span><span class="chip">DAS</span><span class="chip">Rain Risk</span></div>
+            </article>
+
+            <article class="project" data-cat="risk" style="--accent:var(--cyan)">
+              <div>
+                <small>Weather alert</small>
+                <h3>Rain Loss Alerts</h3>
+                <p>Designed rainfall-driven alert logic to warn when upcoming rain can impact mature crop, harvest readiness or post-harvest quality.</p>
+              </div>
+              <div class="chips"><span class="chip">Weather</span><span class="chip">Risk Engine</span><span class="chip">Alerts</span></div>
+            </article>
+
+            <article class="project" data-cat="model dashboard" style="--accent:var(--green)">
+              <div>
+                <small>Crop monitoring</small>
+                <h3>Pixel-level Crop Health</h3>
+                <p>Classified pixels inside farm plots into health and moisture categories using Sentinel-2 indices for field-level decisioning.</p>
+              </div>
+              <div class="chips"><span class="chip">Pixels</span><span class="chip">NDVI</span><span class="chip">NDWI</span><span class="chip">NDMI</span></div>
+            </article>
+
+            <article class="project" data-cat="model dashboard" style="--accent:var(--yellow)">
+              <div>
+                <small>Compliance</small>
+                <h3>EUDR / Land-cover Intelligence</h3>
+                <p>Structured land-cover change, cropland history and forest-conversion evidence using Dynamic World, Sentinel-2 timelines and plot-level summaries.</p>
+              </div>
+              <div class="chips"><span class="chip">Dynamic World</span><span class="chip">Timeline</span><span class="chip">EUDR</span></div>
+            </article>
+
+            <article class="project" data-cat="data dashboard" style="--accent:var(--blue)">
+              <div>
+                <small>Data platform</small>
+                <h3>BigQuery ETL & Model Marts</h3>
+                <p>Created transformed tables for dashboards, reports, model outputs and API-ready datasets with joins across plots, farmers, crop data and communities.</p>
+              </div>
+              <div class="chips"><span class="chip">CTEs</span><span class="chip">Data Marts</span><span class="chip">Metabase</span></div>
+            </article>
+
+            <article class="project" data-cat="dashboard data" style="--accent:var(--green)">
+              <div>
+                <small>Product analytics</small>
+                <h3>Plot 360 Crop Intelligence Dashboard</h3>
+                <p>Designed plot-list views, crop indicators, timelines, heatmaps, exports and evidence summaries for client-facing crop intelligence dashboards.</p>
+              </div>
+              <div class="chips"><span class="chip">Dashboard API</span><span class="chip">CSV Exports</span><span class="chip">React Data UI</span></div>
+            </article>
+
+            <article class="project" data-cat="data ai" style="--accent:var(--red)">
+              <div>
+                <small>Smartflow analytics</small>
+                <h3>Call, Lead & Questionnaire Intelligence</h3>
+                <p>Built analytics logic across leads, call logs and Smartflow/questionnaire data to understand user details, callback status, filled forms and campaign performance.</p>
+              </div>
+              <div class="chips"><span class="chip">BigQuery</span><span class="chip">Smartflow</span><span class="chip">CRM</span><span class="chip">Campaigns</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Experience timeline</h2>
+          <p>A mix of AI engineering, data engineering, cloud pipelines, agri intelligence, analytics and production decision systems.</p>
+        </div>
+        <div class="timeline">
+          <div class="time-card reveal">
+            <div class="time">Apr 2025 — Present</div>
+            <div>
+              <h3>AI Engineer · Krishify</h3>
+              <p>Building Agentic RAG, agri AI assistants, LLM evaluation frameworks, disease intelligence, satellite-backed crop models, BigQuery data marts and client-facing AI/data products.</p>
+            </div>
+          </div>
+          <div class="time-card reveal">
+            <div class="time">Aug 2023 — Mar 2025</div>
+            <div>
+              <h3>System Engineer · Tata Consultancy Services</h3>
+              <p>Built Kafka-based notification systems, optimized Unix/parallel-processing workflows, implemented Redis caching and improved ETL pipelines using AWS Glue.</p>
+            </div>
+          </div>
+          <div class="time-card reveal">
+            <div class="time">Nov 2022 — Jun 2023</div>
+            <div>
+              <h3>Data Engineer Intern · Krishify</h3>
+              <p>Implemented CRM analytics, managed Snowflake warehouse work, synced RDS/BigQuery/Snowflake using Airbyte and Hevo, and configured Airflow DAG workflows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Skill engine</h2>
+          <p>Strongest across Agentic RAG, LLM evaluation, prompt engineering, BigQuery, Python, satellite analytics and dashboard-ready data modelling.</p>
+        </div>
+        <div class="stack-board">
+          <div class="skill-list reveal">
+            <div class="skill"><div class="skill-top"><span>Agentic RAG / Intent Routing</span><span>94%</span></div><div class="bar"><span style="--w:94%"></span></div></div>
+            <div class="skill"><div class="skill-top"><span>LLM Evaluation / Prompt Engineering</span><span>92%</span></div><div class="bar"><span style="--w:92%"></span></div></div>
+            <div class="skill"><div class="skill-top"><span>BigQuery SQL / Data Modelling</span><span>95%</span></div><div class="bar"><span style="--w:95%"></span></div></div>
+            <div class="skill"><div class="skill-top"><span>Python / ML Feature Engineering</span><span>90%</span></div><div class="bar"><span style="--w:90%"></span></div></div>
+            <div class="skill"><div class="skill-top"><span>Remote Sensing / Agri Analytics</span><span>90%</span></div><div class="bar"><span style="--w:90%"></span></div></div>
+          </div>
+          <div class="tool-cloud reveal">
+            <h3>Tools & keywords</h3>
+            <div class="chips">
+              <span class="chip hot">Agentic RAG</span><span class="chip hot">Vector DB</span><span class="chip hot">Intent Router</span><span class="chip purple">Gemini</span><span class="chip purple">GPT</span><span class="chip purple">Claude</span><span class="chip purple">Llama</span><span class="chip purple">Gemma</span><span class="chip purple">Qwen</span><span class="chip green">Disease Advisory</span><span class="chip green">Agri AI</span><span class="chip yellow">Python</span><span class="chip yellow">Pandas</span><span class="chip yellow">Scikit-learn</span><span class="chip hot">BigQuery</span><span class="chip hot">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Snowflake</span><span class="chip green">Google Earth Engine</span><span class="chip green">Sentinel-1</span><span class="chip green">Sentinel-2</span><span class="chip green">NDVI</span><span class="chip green">NDWI</span><span class="chip green">NDMI</span><span class="chip">Metabase</span><span class="chip">GCP</span><span class="chip">Airflow</span><span class="chip">Docker</span><span class="chip red">Harvest Loss</span><span class="chip red">Rain Alerts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profiles" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Coding & public profiles</h2>
+          <p>Quick links to my developer and professional profiles.</p>
+        </div>
+        <div class="profiles-grid">
+          <a class="profile-card reveal" href="https://github.com/venom-xd" target="_blank" rel="noreferrer">
+            <div class="profile-head"><div><h3>GitHub</h3><p>@venom-xd · repositories, DSA and project work</p></div><div class="profile-logo">GH</div></div>
+            <div class="profile-stats"><div class="profile-stat"><b>Code</b><span>Projects</span></div><div class="profile-stat"><b>AI</b><span>Systems</span></div><div class="profile-stat"><b>DSA</b><span>Practice</span></div></div>
+          </a>
+          <a class="profile-card reveal" href="https://leetcode.com/venom-xd/" target="_blank" rel="noreferrer">
+            <div class="profile-head"><div><h3>LeetCode</h3><p>venom-xd · Guardian badge and DSA practice</p></div><div class="profile-logo">LC</div></div>
+            <div class="profile-stats"><div class="profile-stat"><b>Guardian</b><span>Badge</span></div><div class="profile-stat"><b>610+</b><span>C++ Solves</span></div><div class="profile-stat"><b>10</b><span>Badges</span></div></div>
+          </a>
+          <a class="profile-card reveal" href="https://www.codechef.com/users/itachi_chan" target="_blank" rel="noreferrer">
+            <div class="profile-head"><div><h3>CodeChef</h3><p>itachi_chan · rated contest history</p></div><div class="profile-logo">CC</div></div>
+            <div class="profile-stats"><div class="profile-stat"><b>3★</b><span>Coder</span></div><div class="profile-stat"><b>1486</b><span>Rating</span></div><div class="profile-stat"><b>Contest</b><span>History</span></div></div>
+          </a>
+          <a class="profile-card reveal" href="https://www.linkedin.com/in/adiprofile/" target="_blank" rel="noreferrer">
+            <div class="profile-head"><div><h3>LinkedIn</h3><p>Professional profile, experience and hiring contact</p></div><div class="profile-logo">IN</div></div>
+            <div class="profile-stats"><div class="profile-stat"><b>AI</b><span>Engineer</span></div><div class="profile-stat"><b>Agri</b><span>AI</span></div><div class="profile-stat"><b>Cloud</b><span>Data</span></div></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="wrap">
+        <div class="contact reveal">
+          <h2>Let’s build something AI-heavy and useful.</h2>
+          <p>
+            I’m interested in roles and projects around AI Engineering, Agentic RAG, LLM evaluation,
+            agri AI assistants, satellite intelligence, BigQuery, ML data systems and risk alert platforms.
+          </p>
+          <div class="contact-actions">
+            <a class="btn primary" href="mailto:adityasns77@gmail.com">adityasns77@gmail.com</a>
+            <button class="btn dark" id="copyEmail" type="button">Copy Email</button>
+            <a class="btn dark" href="https://github.com/venom-xd" target="_blank" rel="noreferrer">View GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" aria-label="Profile links">
+    <div class="wrap foot-row">
+      <a href="https://www.linkedin.com/in/adiprofile/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/venom-xd" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://leetcode.com/venom-xd/" target="_blank" rel="noreferrer">LeetCode</a>
+      <a href="https://www.codechef.com/users/itachi_chan" target="_blank" rel="noreferrer">CodeChef</a>
+      <a href="mailto:adityasns77@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.10 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const tabs = document.querySelectorAll('.tab');
+    const projects = document.querySelectorAll('.project');
+
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const filter = tab.dataset.filter;
+      projects.forEach(card => {
+        const cats = card.dataset.cat.split(' ');
+        card.classList.toggle('hide', filter !== 'all' && !cats.includes(filter));
+      });
+    }));
+
+    const copyBtn = document.getElementById('copyEmail');
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('adityasns77@gmail.com');
+        const old = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => copyBtn.textContent = old, 1400);
+      } catch (err) {
+        window.location.href = 'mailto:adityasns77@gmail.com';
+      }
+    });
+  </script>
+</body>
+</html>
